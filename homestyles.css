@@ -1,0 +1,16 @@
+h1 {
+    font-size: 100px;
+    text-align: center;
+}
+
+p {
+    text-align: right;
+    margin-top: 300px;
+    font-size: 15px;
+}
+
+.boksi {
+    display: flex;
+    justify-content: center;
+    
+}
