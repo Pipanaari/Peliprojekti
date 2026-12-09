@@ -1,4 +1,6 @@
-import os, json
+import os, json, requests
+
+SERVER = "http://127.0.0.1:3000"
 
 User = input("Input your name: ")
 Age = input('Input your age: ')
@@ -99,26 +101,56 @@ while command != 'lopeta':
     if command == 'game':
         gameOver = 0
         while gameOver == 0:
-            def saveGame() :
-                with open("edistys.json", "w") as f:
-                    islandMap["top cliffs"]["usable"]["binoculars"][0] = ''
-                    json.dump({
-                        "islandMap" : islandMap,
-                        "inventory" : inventory,
-                        "currentRoom" : currentRoom,
-                        "player" : User
-                    }, f, indent=4)
+            def saveGame():
+                islandMap["top cliffs"]["usable"]["binoculars"][0] = ''
+
+                saveObject = {
+                    "islandMap": islandMap,
+                    "inventory": inventory,
+                    "currentRoom": currentRoom,
+                    "player": User
+                }
+
+                try:
+                    response = requests.post(SERVER + "/save", json=saveObject)
+                    if response.status_code == 200:
+                        print("Game saved successfully!")
+                    else:
+                        print("Failed to save game.")
+                except requests.exceptions.RequestException:
+                    print("Could not connect to the server.")
+                finally:
                     islandMap["top cliffs"]["usable"]["binoculars"][0] = amountLeft
-            def loadGame() :
-                with open("edistys.json", "r") as f:
-                    global islandMap, inventory, currentRoom, User
-                    saveObject = json.load(f)
+
+
+            def loadGame():
+                global islandMap, inventory, currentRoom, User
+
+                try:
+                    response = requests.get(SERVER + "/load")
+
+                    if response.status_code == 404:
+                        print("Save file not found.")
+                        return
+                    elif response.status_code != 200:
+                        print("Failed to load game.")
+                        return
+
+                    saveObject = response.json()
+                    saveObject["islandMap"]["top cliffs"]["usable"]["binoculars"][0] = amountLeft
+
                     islandMap = saveObject["islandMap"]
                     inventory = saveObject["inventory"]
                     currentRoom = saveObject["currentRoom"]
                     User = saveObject["player"]
-                    islandMap["top cliffs"]["usable"]["binoculars"][0] = amountLeft
-                    
+
+                    print("Game loaded successfully!")
+
+                except requests.exceptions.RequestException:
+                    print("Could not connect to the server.")
+                except (KeyError, TypeError, IndexError, ValueError):
+                    print("Invalid save data.")
+
             clear()
             gameIntro()
             #print(
