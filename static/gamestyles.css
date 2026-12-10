@@ -19,6 +19,16 @@
     background-color:#D3D3D3;;
 }
 
+#maintext {
+    font-size: 20px;
+    margin-left: 30px;
+}
+
+#inventorytext {
+    font-size: 20px;
+    margin-left: 30px;
+}
+
 .inventory {
     border: 3px solid green;
     border-radius: 10px;
