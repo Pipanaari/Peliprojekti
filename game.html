@@ -4,110 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game</title>
+    <script type="module" src="/static/game.js" defer></script>
     <link rel="stylesheet" href="static/gamestyles.css">
 </head>
 <body>
-    <img id="gamephoto" src="static/photo/homephoto.png">
-    <div class="kokoalue">                
-                <input type="radio" name="loc" id="loc-westlake" hidden checked>
-                <input type="radio" name="loc" id="loc-northroads" hidden>
-                <input type="radio" name="loc" id="loc-cliffs" hidden>
-                <input type="radio" name="loc" id="loc-top-cliffs" hidden>
-                <input type="radio" name="loc" id="loc-vines" hidden>
-                <input type="radio" name="loc" id="loc-behindvines" hidden>
-                <input type="radio" name="loc" id="loc-boulder" hidden>
-                <input type="radio" name="loc" id="loc-southroads" hidden>
-                <input type="radio" name="loc" id="loc-eastlake" hidden>
+  <img id="gamephoto" src="static/photo/homephoto.png">
+  <div class="kokoalue">                
+    <input type="radio" name="loc" id="loc-westlake" hidden checked>
+    <input type="radio" name="loc" id="loc-northroads" hidden>
+    <input type="radio" name="loc" id="loc-cliffs" hidden>
+    <input type="radio" name="loc" id="loc-top-cliffs" hidden>
+    <input type="radio" name="loc" id="loc-vines" hidden>
+    <input type="radio" name="loc" id="loc-behindvines" hidden>
+    <input type="radio" name="loc" id="loc-boulder" hidden>
+    <input type="radio" name="loc" id="loc-southroads" hidden>
+    <input type="radio" name="loc" id="loc-eastlake" hidden>
 
-        <div class="main">
-            <p id="maintext"><b>Main game box:</b></p>      
-        </div>
+    <div class="main">
+      <p id="maintext"><b>Main game box:</b></p>      
+    </div>
 
-            <div class="inventory">
-                <p id="inventorytext">Inventory</p>
-            </div>
+    <div class="inventory">
+      <p id="inventorytext">Inventory</p>
+    </div>
 
-            <div class="commands">
-                <h1 id="commandsot">Commands:</h1>
-                <p id="commandstext">
-                    - Move = "Go" <br>
-                    - Collect = "Get" <br>
-                    - Find some use = "Use"
-                </p>
-            </div>
+    <div class="commands">
+      <h1 id="commandsot">Commands:</h1>
+      <p id="commandstext">
+      - Move = "Go" <br>
+      - Collect = "Get" <br>
+      - Find some use = "Use"
+      </p>
+    </div>
 
 
 
-        <div class="map">
-                    <img src="static/Images/KarttaWestlake.png" alt="kartta">
-                    <img src="static/Images/KarttaNorthroads.png" alt="KarttaNorthroads">
-                    <img src="static/Images/KarttaCliffs.png" alt="KarttaCliffs">
-                    <img src="static/Images/KarttaTopcliffs.png" alt="KarttaTopcliffs">
-                    <img src="static/Images/KarttaVines.png" alt="KarttaVines">
-                    <img src="static/Images/KarttaBehindVines.png" alt="KarttaBehindVines">
-                    <img src="static/Images/KarttaBoulder.png" alt="KarttaBoulder">
-                    <img src="static/Images/KarttaSouthroads.png" alt="KarttaSouthroads">
-                    <img src="static/Images/KarttaEastlake.png" alt="KarttaEastlake">
-        </div>
+    <div class="map">
+      <img src="static/Images/KarttaWestlake.png" alt="kartta">
+      <img src="static/Images/KarttaNorthroads.png" alt="KarttaNorthroads">
+      <img src="static/Images/KarttaCliffs.png" alt="KarttaCliffs">
+      <img src="static/Images/KarttaTopcliffs.png" alt="KarttaTopcliffs">
+      <img src="static/Images/KarttaVines.png" alt="KarttaVines">
+      <img src="static/Images/KarttaBehindVines.png" alt="KarttaBehindVines">
+      <img src="static/Images/KarttaBoulder.png" alt="KarttaBoulder">
+      <img src="static/Images/KarttaSouthroads.png" alt="KarttaSouthroads">
+      <img src="static/Images/KarttaEastlake.png" alt="KarttaEastlake">
+    </div>
 
-            <div class="input">
-                <label id="commandsInputlabel" for="commandInput">Input:</label>
-                <input
-                    type="text"
-                    id="commandInput"
-                    placeholder="Kirjoita komento...">
-                <button id="sendButton">OK</button>
-            </div>
+    <div class="input">
+      <label id="commandsInputlabel" for="commandInput">Input:</label>
+      <input
+          type="text"
+          id="commandInput"
+          placeholder="Kirjoita komento...">
+      <button id="sendButton">OK</button>
+    </div>
 
-            <div class="settings">
-                <button>Settings</button>
-            </div>
-        </div>
-        <script>
-            const rooms = {
-            "west lake":    "loc-westlake",
-            "north roads":  "loc-northroads",
-            "cliffs":       "loc-cliffs",
-            "top cliffs":   "loc-top-cliffs",
-            "vines":        "loc-vines",
-            "behind vines": "loc-behindvines",
-            "boulder":      "loc-boulder",
-            "south roads":  "loc-southroads",
-            "east lake":    "loc-eastlake"
-                };
-
-            let currentRoom = "west lake";
-            const mainText = document.getElementById("maintext");
-            const input = document.getElementById("commandInput");
-
-            function setRoom(name) {
-             currentRoom = name;
-                document.getElementById(rooms[name]).checked = true;
-                 mainText.textContent = "You are at: " + name;
-        }
-
-            function handleCommand() {
-                 const cmd = input.value.trim().toLowerCase();
-                input.value = "";
-
-  if (cmd.startsWith("go ")) {
-    const target = cmd.slice(3);
-    if (rooms[target]) {
-      setRoom(target);
-    } else {
-      mainText.textContent = "You can't go there.";
-    }
-  } else {
-    mainText.textContent = "Unknown command.";
-  }
-}
-
-document.getElementById("sendButton").addEventListener("click", handleCommand);
-input.addEventListener("keydown", e => {
-  if (e.key === "Enter") handleCommand();
-});
-
-setRoom(currentRoom);
-</script>
-    </body>
-    </html>
+  </div>
+</body>
+</html>

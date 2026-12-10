@@ -290,8 +290,8 @@ quit
             itemUsed = ''
         except :              #Valid command, lacking parameters, since try can only fail after getting through at least one if statement
             error('parameter')
-        return returnValue
+        return { "message": returnValue, "currentRoom": currentRoom }
     if quit == 0 :
         returnValue += "Congratulaions, you win! You succesfully collected all of the trash!\n" + "\n"
     gameOver = 1
-    return returnValue
+    return { "message": returnValue, "currentRoom": currentRoom }

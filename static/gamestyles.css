@@ -12,11 +12,7 @@
 .main {
     border: 3px solid green;
     border-radius: 10px;
-    width: 800px;
-    height: 300px;
-    margin-top: 80px;
-    margin-left: 50px;
-    background-color:#D3D3D3;;
+    background-color:#D3D3D3;
 }
 
 #maintext {
@@ -32,20 +28,12 @@
 .inventory {
     border: 3px solid green;
     border-radius: 10px;
-    width: 800px;
-    height: 100px;
-    margin-top: 10px;
-    margin-left: 50px;
     background-color: #D3D3D3;
 }
 
 .commands {
     border: 3px solid green;
     border-radius: 10px;
-    width: 400px;
-    height: 200px;
-    margin-top: 20px;
-    margin-left: 50px;
     background-color: #D3D3D3;
 }
 
@@ -64,14 +52,8 @@
 .map {
     border: 3px solid green;
     border-radius: 10px;
-    width: 600px;
-    height: 422px;
     background-color: #D3D3D3;
     overflow: hidden;
-    
-    position: absolute;
-    top: 80px;
-    right: 50px;   
 }
 
 .map img {
@@ -84,15 +66,15 @@
 
 }
 
-#loc-westlake:checked   ~ .map img:nth-of-type(1) { display: block; }
-#loc-northroads:checked ~ .map img:nth-of-type(2) { display: block; }
-#loc-cliffs:checked     ~ .map img:nth-of-type(3) { display: block; }
-#loc-top-cliffs:checked ~ .map img:nth-of-type(4) { display: block; }
-#loc-vines:checked      ~ .map img:nth-of-type(5) { display: block; }
+#loc-westlake:checked    ~ .map img:nth-of-type(1) { display: block; }
+#loc-northroads:checked  ~ .map img:nth-of-type(2) { display: block; }
+#loc-cliffs:checked      ~ .map img:nth-of-type(3) { display: block; }
+#loc-top-cliffs:checked  ~ .map img:nth-of-type(4) { display: block; }
+#loc-vines:checked       ~ .map img:nth-of-type(5) { display: block; }
 #loc-behindvines:checked ~ .map img:nth-of-type(6) { display: block; }
-#loc-boulder:checked    ~ .map img:nth-of-type(7) { display: block; }
-#loc-southroads:checked ~ .map img:nth-of-type(8) { display: block; }
-#loc-eastlake:checked   ~ .map img:nth-of-type(9) { display: block; }
+#loc-boulder:checked     ~ .map img:nth-of-type(7) { display: block; }
+#loc-southroads:checked  ~ .map img:nth-of-type(8) { display: block; }
+#loc-eastlake:checked    ~ .map img:nth-of-type(9) { display: block; }
 
 
 
@@ -103,14 +85,7 @@
 
     border: 3px solid green;
     border-radius: 10px;
-    width: 700px;
-    height: 80px;
     background-color: #D3D3D3;
-
-    position: absolute;
-    top: 580px;
-    right: 150px;
-
     padding: 10px;
     box-sizing: border-box;
 }
@@ -133,15 +108,37 @@
     background-color: #1ce6df;
 }
 
-.settings {
-    position: absolute;
-    top: 30px;
-    right: 50px;
+
+/* .main {grid-area: main;} */
+/* .inventory {grid-area: inventory;} */
+/* .commands {grid-area: commands;} */
+/* .map {grid-area: map;} */
+/* .input {grid-area: input;} */
+
+
+
+/* .kokoalue { */
+/*   display: grid; */
+/*   gap: 8px; */
+/*   grid-template-columns: 1fr 1fr 1fr 1fr; */
+/*   grid-template-areas: */
+/*   "main main map map" */
+/*   "main main map map" */
+/*   "inventory inventory map map" */
+/*   "commands input input input" */
+/* } */
+
+.kokoalue {
+  display: grid;
+  gap: 12px;
+  grid-auto-rows: 1fr;
+  grid-auto-columns: 1fr;
+  grid-template-columns: 1fr 1fr 3fr 1fr;
+  grid-template-rows: repeat(4, 1fr);
 }
 
-.settings button {
-    width: 80px;
-    height: 40px;
-    background-color: #1ce6df;
-}
-
+.main {grid-row: 1/3;grid-column: 1/3}
+.inventory  {grid-row: 3/4;grid-column: 1/3}
+.commands   {grid-row: 4/-1;grid-column: 1/2}
+.map    {grid-row: 1/4;grid-column: 3/-1}
+.input     {grid-row: 4/-1;grid-column: 2/-1}

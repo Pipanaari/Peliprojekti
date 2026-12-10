@@ -71,17 +71,16 @@ def page_not_found(error_code):
 def terminal():
     command = request.get_json()
 
-    print(command["command"])
-    print(type(command["command"]))
     value = gameIterate(command["command"])
-    value = gameIterate(command["command"])
+
+    value["status"] = 200
 
     response = {
         "message": value,
         "status": 200
     }
 
-    return response
+    return value
 
 
 if __name__ == '__main__':
