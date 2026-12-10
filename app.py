@@ -1,7 +1,15 @@
 import json
-from flask import Flask, request, Response
+from flask import Flask, request, Response, send_from_directory
 
 app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return send_from_directory(".", "home.html")
+
+@app.route("/game")
+def game():
+    return send_from_directory(".", "game.html")
 
 @app.route('/save', methods=['POST'])
 def save():
@@ -57,6 +65,19 @@ def page_not_found(error_code):
     )
 
     return http_response
+
+@app.route('/terminal', methods=['POST'])
+def terminal():
+    command = request.get_json()
+
+    print(command)
+
+    response = {
+        "message": "Command succesful",
+        "status": 200
+    }
+
+    return response
 
 
 if __name__ == '__main__':
