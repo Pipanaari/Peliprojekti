@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <link rel="stylesheet" href="gamestyles.css">
+</head>
+<body>
+    <img id="gamephoto" src="homephoto.png">
+    <div class="kokoalue">
+
+        <div class="main">
+            <p id="maintext">Main game box</p>        
+        </div>
+
+        <div class="inventory">
+            <p id="inventorytext">Inventory</p>
+        </div>
+
+        <div class="commands">
+            <h1 id="commandsot">Commands:</h1>
+            <p id="commandstext">
+                - Move = "Go" <br>
+                - Collect = "Get" <br>
+                - Find some use = "Use"
+            </p>
+        </div>
+
+        <div class="map">
+            <img alt="kartta" src="gamephoto.png">
+        </div>
+
+        <div class="input">
+            <label id="commandsInputlabel" for="commandInput">Input:</label>
+            <input
+                type="text"
+                id="commandInput"
+                placeholder="Kirjoita komento...">
+            <button id="sendButton">OK</button>
+        </div>
+
+        <div class="settings">
+            <button>Settings</button>
+        </div>
+    </div>
+</body>
+</html>

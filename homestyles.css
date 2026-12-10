@@ -1,16 +1,84 @@
-h1 {
-    font-size: 100px;
+#photo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: blur(5px);
+}
+
+
+#text {
+    border: 3px solid green;
+    border-radius: 10px;
+    background-color: #D3D3D3;
+    width: 1000px;
+    height: 200px;
+    font-size: 50px;
     text-align: center;
+    margin-top: 70px;
+    margin-left: 200px;
+    margin-right: 200px;
 }
 
 p {
-    text-align: right;
-    margin-top: 300px;
+    border: 3px solid green;
+    border-radius: 10px;
+    background-color: #b5d3d2;
+    width: 200px;
+    height: 100px; 
+    text-align: left;
+    margin-top: 350px;
+    margin-left: 1200px;
     font-size: 15px;
+    padding-left: 10px;
+    padding-top: 10px;
 }
 
-.boksi {
+.boksi1 {
+    width: 100%;
     display: flex;
     justify-content: center;
+    margin-top: -450px;
     
+
+}
+
+.boksi1 button {
+    width: 250px;
+    height: 80px;
+    font-size: 40px;
+    background-color: #1ce6df;
+
+}
+
+.boksi2 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.boksi2 button {
+    width: 250px;
+    height: 80px;
+    font-size: 40px;
+    background-color: #1ce6df;
+
+}
+
+.boksi3 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.boksi3 button {
+    width: 250px;
+    height: 80px;
+    font-size: 40px;
+    background-color: #1ce6df;
 }
