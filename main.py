@@ -1,4 +1,4 @@
-import os, json, requests
+import os, json, requests, tkinter as tk
 
 SERVER = "http://127.0.0.1:3000"
 ageCheck = 1
