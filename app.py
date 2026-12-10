@@ -1,4 +1,5 @@
 import json
+from main import gameIterate
 from flask import Flask, request, Response, send_from_directory
 
 app = Flask(__name__)
@@ -70,10 +71,13 @@ def page_not_found(error_code):
 def terminal():
     command = request.get_json()
 
-    print(command)
+    print(command["command"])
+    print(type(command["command"]))
+    value = gameIterate(command["command"])
+    value = gameIterate(command["command"])
 
     response = {
-        "message": "Command succesful",
+        "message": value,
         "status": 200
     }
 
