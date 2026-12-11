@@ -71,7 +71,7 @@ def page_not_found(error_code):
 def terminal():
     command = request.get_json()
 
-    value = gameIterate(command["command"])
+    value = gameIterate(command["command"], command["restart"] if "restart" in command else False)
 
     value["status"] = 200
 

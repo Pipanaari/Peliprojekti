@@ -37,9 +37,12 @@ def gameIntro():
         returnValue += "Error occured while handling intro text" + "\n"
     
 gameOver = 1
-def gameIterate(command): 
+def gameIterate(command, restart): 
     global gameOver, returnValue, inventory, islandMap, currentRoom, action, hint, itemUsed
     returnValue = ""
+    if restart:
+        gameOver = 1
+
     if gameOver == 1:
         clear()
         gameIntro()
@@ -108,7 +111,7 @@ def gameIterate(command):
         itemUsed = ''
         gameOver = 0
     def loadGame():
-        global islandMap, inventory, currentRoom, User
+        global islandMap, inventory, currentRoom, returnValue
 
         try:
             response = requests.get(SERVER + "/load")
@@ -126,7 +129,6 @@ def gameIterate(command):
             islandMap = saveObject["islandMap"]
             inventory = saveObject["inventory"]
             currentRoom = saveObject["currentRoom"]
-            User = saveObject["player"]
 
             returnValue += "Game loaded successfully!" + "\n"
 
@@ -135,13 +137,13 @@ def gameIterate(command):
         except (KeyError, TypeError, IndexError, ValueError):
             returnValue += "Invalid save data." + "\n"
     def saveGame():
+        global returnValue
         islandMap["top cliffs"]["usable"]["binoculars"][0] = ''
 
         saveObject = {
             "islandMap": islandMap,
             "inventory": inventory,
             "currentRoom": currentRoom,
-            "player": User
         }
 
         try:
@@ -195,20 +197,9 @@ def gameIterate(command):
             returnValue += "Invalid move!" + "\n"
     def status(action = '',hint = '', item_used = '', item_spotted = ''):
         global returnValue
-        returnValue += f'''{action}{hint}{item_used}{item_spotted}=====================
+        returnValue += f'''{action}{hint}{item_used}{item_spotted}=====================================================
 Currently in: {currentRoom}
-Inventory: {inventory}
----------------------
-commands:
-go {roomInfo["rooms"]}
-get ["item name"]
-use ["item name"]
----------------------
-save
-load
-quit
-=====================\n
-'''
+====================================================='''
     class Player:
         def __init__(self, name, currentRoom, items):
             self.name = name
@@ -217,20 +208,9 @@ quit
     quit = 0
     if len(inventory) < 5 and quit == 0:
         roomInfo = islandMap[currentRoom]
-        if "hint" in roomInfo:
-            hint = roomInfo["hint"]
-        else :
-            hint = ''
-        if "item" in roomInfo:
-            if roomInfo["item"][0][::-1][0] == 's' :
-                itemSpotted = f"You see {roomInfo['item'][0]} littered on the ground.\n"
-            else :
-                itemSpotted = f"You see a {roomInfo['item'][0]} littered on the ground.\n"
-        else :
-            itemSpotted = ''
-        status(action, hint, itemUsed, itemSpotted) #Prints the status message with each loop with actions and special messages as parameters
+        itemSpotted = ''
         action = ''
-
+        itemUsed = ''
         command = command.split(" ", 1)
         try :
             if command[0] == "go":                          #All logic in the 'go' command
@@ -287,11 +267,22 @@ quit
                 quit = 1
             else:                                           #When player doesn't write any valid command
                 error("command")
-            itemUsed = ''
-        except :              #Valid command, lacking parameters, since try can only fail after getting through at least one if statement
+        except Exception as e:              #Valid command, lacking parameters, since try can only fail after getting through at least one if statement
+            print(e)
             error('parameter')
-        return { "message": returnValue, "currentRoom": currentRoom }
+        roomInfo = islandMap[currentRoom]
+        if "hint" in roomInfo:
+            hint = roomInfo["hint"]
+        else :
+            hint = ''
+        if "item" in roomInfo:
+            if roomInfo["item"][0][::-1][0] == 's' :
+                itemSpotted = f"You see {roomInfo['item'][0]} littered on the ground.\n"
+            else :
+                itemSpotted = f"You see a {roomInfo['item'][0]} littered on the ground.\n"
+        status(action, hint, itemUsed, itemSpotted) #Prints the status message with each loop with actions and special messages as parameters
+        return { "message": returnValue, "currentRoom": currentRoom, "inventory": inventory, "roomInfo": roomInfo["rooms"] }
     if quit == 0 :
         returnValue += "Congratulaions, you win! You succesfully collected all of the trash!\n" + "\n"
     gameOver = 1
-    return { "message": returnValue, "currentRoom": currentRoom }
+    return { "message": returnValue, "currentRoom": currentRoom, "inventory": inventory, "roomInfo": roomInfo["rooms"] }

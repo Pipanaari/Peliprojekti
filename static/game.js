@@ -3,24 +3,50 @@ console.log("helo")
 document.querySelector("#sendButton").addEventListener("click", sendToServer);
 document.querySelector("#commandInput").addEventListener("keydown", sendToServer);
 
-async function sendToServer(e) {
-  if (e.key !== "Enter") return;
-  const command = document.querySelector("#commandInput").value;
-  console.log("command", command);
-  const response = await fetch("http://127.0.0.1:3000/terminal", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ command })
-  })
-  const json = await response.json()
-  console.log(json.message)
-  console.log(json)
-setRoom(json.currentRoom)
-document.querySelector("#commandInput").value = "";
+restartGame()
 
-  // handleCommand();
+async function restartGame() {
+    const response = await fetch("http://127.0.0.1:3000/terminal", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ restart: true, command: "" })
+    })
+    const json = await response.json()
+    updateGameState(json);
+}
+
+async function sendToServer(e) {
+    if (e.key !== "Enter") return;
+    const command = document.querySelector("#commandInput").value;
+    console.log("command", command);
+    const response = await fetch("http://127.0.0.1:3000/terminal", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ command })
+    })
+    const json = await response.json()
+    console.log(json.message)
+    console.log(json)
+    updateGameState(json);
+
+    document.querySelector("#commandInput").value = "";
+}
+
+function updateGameState(json) {
+    setRoom(json.currentRoom)
+    mainText.textContent = json.message;
+    inventoryText.textContent = json.inventory.join(", ");
+    commandText.textContent = `go "` + json.roomInfo.join(`" or "`) + `"
+get "item name"
+use "item name"
+=====================
+save
+load
+quit`;
 }
 
 const rooms = {
@@ -37,12 +63,15 @@ const rooms = {
 
 let currentRoom = "west lake";
 const mainText = document.getElementById("maintext");
+const inventoryText = document.getElementById("inventorytext");
+const commandText = document.getElementById("commandstext");
 const input = document.getElementById("commandInput");
+
+
 
 function setRoom(name) {
   currentRoom = name;
   document.getElementById(rooms[name]).checked = true;
-  mainText.textContent = "You are at: " + name;
 }
 
 function handleCommand() {
