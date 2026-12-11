@@ -1,5 +1,3 @@
-console.log("helo")
-
 document.querySelector("#sendButton").addEventListener("click", sendToServer);
 document.querySelector("#commandInput").addEventListener("keydown", sendToServer);
 
