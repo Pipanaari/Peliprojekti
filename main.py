@@ -280,9 +280,9 @@ Currently in: {currentRoom}
                 itemSpotted = f"You see {roomInfo['item'][0]} littered on the ground.\n"
             else :
                 itemSpotted = f"You see a {roomInfo['item'][0]} littered on the ground.\n"
+        if len(inventory) >= 5 :
+            action += "Congratulaions, you win! You succesfully collected all of the trash!\n" + "\n"
         status(action, hint, itemUsed, itemSpotted) #Prints the status message with each loop with actions and special messages as parameters
         return { "message": returnValue, "currentRoom": currentRoom, "inventory": inventory, "roomInfo": roomInfo["rooms"] }
-    if quit == 0 :
-        returnValue += "Congratulaions, you win! You succesfully collected all of the trash!\n" + "\n"
     gameOver = 1
     return { "message": returnValue, "currentRoom": currentRoom, "inventory": inventory, "roomInfo": roomInfo["rooms"] }
